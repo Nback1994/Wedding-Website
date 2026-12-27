@@ -1,934 +1,695 @@
-```html
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saskia & Oliver – 03. Juli 2027</title>
-   
-    <!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-   
-    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saskia & Olli – 03. Juli 2027</title>
 
-    <!-- Tailwind Konfiguration für Farben und Schriften -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream: '#F9F8F4',
-                        sand: '#EFECE6',
-                        sage: {
-                            light: '#D9E0D7',
-                            DEFAULT: '#6B7F6A',
-                            dark: '#3A4A3B',
-                            deep: '#253126'
-                        },
-                        charcoal: '#2C2E2C',
-                        muted: '#5E625E'
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <style>
-        /* Sanfte Übergänge für Akkordeon-Elemente */
-        .faq-content {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.3s ease-out;
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Konfiguration für Farben und Schriften -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F9F8F4',
+            sand: '#EFECE6',
+            sage: {
+              light: '#D9E0D7',
+              DEFAULT: '#6B7F6A',
+              dark: '#3A4A3B',
+              deep: '#253126'
+            },
+            charcoal: '#2C2E2C',
+            muted: '#5E625E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
         }
-        .faq-item.active .faq-content {
-            grid-template-rows: 1fr;
-        }
-        .faq-inner {
-            overflow: hidden;
-        }
-        .faq-icon {
-            transition: transform 0.3s ease;
-        }
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    .fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body class="bg-cream text-charcoal font-sans antialiased selection:bg-sage-light selection:text-sage-deep">
 
-    <!-- ===================================================================== -->
-    <!-- NAVIGATION & SPRACHUMSCHALTER                                         -->
-    <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- PASSWORT-SCHUTZ (Einfacher Sichtschutz via JavaScript)                -->
+  <!-- Passwort kann unten im Script bei GUEST_PASSWORD geändert werden.     -->
+  <!-- ===================================================================== -->
+  <div id="password-gate" class="fixed inset-0 z-[100] bg-cream flex items-center justify-center px-4">
+    <div class="max-w-md w-full bg-sand/80 border border-sage-light rounded-3xl p-8 sm:p-10 text-center shadow-lg">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-sage-dark/40 mb-6 bg-cream">
+        <span class="font-serif text-2xl tracking-wider text-sage-deep font-medium">S<span class="text-sage text-lg mx-0.5">&amp;</span>O</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl text-sage-deep mb-2">Saskia &amp; Olli</h1>
+      <p class="text-xs uppercase tracking-[0.2em] text-sage-dark mb-6">03. Juli 2027 • Paltaniemi</p>
+      <p class="text-sm text-muted mb-6" data-i18n="pw_desc">Bitte gebt das Gästekennwort ein, um unsere Hochzeitsseite zu öffnen.</p>
+
+      <form id="password-form" class="space-y-4">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Passwort eingeben..."
+          class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light text-center text-charcoal focus:outline-none focus:border-sage-dark focus:ring-1 focus:ring-sage-dark transition-all"
+          required
+        >
+        <p id="password-error" class="hidden text-xs text-red-700 font-medium" data-i18n="pw_error">Das Passwort ist leider nicht korrekt. Bitte versucht es erneut.</p>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-full bg-sage-dark text-cream font-medium hover:bg-sage-deep transition-colors"
+          data-i18n="pw_btn"
+        >
+          Zur Website
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HAUPTINHALT DER WEBSITE                                               -->
+  <!-- ===================================================================== -->
+  <div id="site-content" class="hidden">
+
+    <!-- NAVIGATION & SPRACHUMSCHALTER -->
     <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sage-light/60 transition-all">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-               
-                <!-- Minimalistisches Monogramm (S & O) -->
-                <a href="#top" class="flex items-center space-x-2 group" aria-label="Startseite">
-                    <div class="w-10 h-10 rounded-full border border-sage-dark/40 flex items-center justify-center transition-colors group-hover:border-sage-dark group-hover:bg-sage-light/30">
-                        <span class="font-serif text-lg tracking-wider text-sage-deep font-medium">S<span class="text-sage text-sm mx-0.5">&amp;</span>O</span>
-                    </div>
-                </a>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm tracking-wide text-charcoal/80">
-                    <a href="#willkommen" class="hover:text-sage-dark transition-colors" data-i18n="nav_welcome">Willkommen</a>
-                    <a href="#programm" class="hover:text-sage-dark transition-colors" data-i18n="nav_schedule">Ablauf</a>
-                    <a href="#anreise" class="hover:text-sage-dark transition-colors" data-i18n="nav_travel">Anreise &amp; Wohnen</a>
-                    <a href="#faq" class="hover:text-sage-dark transition-colors" data-i18n="nav_faq">Dresscode &amp; FAQ</a>
-                    <a href="#rsvp" class="px-4 py-2 rounded-full bg-sage-dark text-cream hover:bg-sage-deep transition-colors font-medium" data-i18n="nav_rsvp">Rückmeldung</a>
-                </nav>
-
-                <!-- Sprachumschalter & Mobile Menu Button -->
-                <div class="flex items-center space-x-3">
-                    <div class="flex items-center bg-sand rounded-full p-1 text-xs font-medium border border-sage-light/50" role="group" aria-label="Sprachauswahl">
-                        <button onclick="setLanguage('de')" id="btn-de" class="lang-btn px-2.5 py-1 rounded-full transition-all bg-sage-dark text-cream">DE</button>
-                        <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-2.5 py-1 rounded-full transition-all text-muted hover:text-charcoal">EN</button>
-                        <button onclick="setLanguage('fi')" id="btn-fi" class="lang-btn px-2.5 py-1 rounded-full transition-all text-muted hover:text-charcoal">FI</button>
-                    </div>
-
-                    <!-- Mobile Menu Toggle -->
-                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sand focus:outline-none" aria-label="Menü öffnen">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
+          <!-- Minimalistisches Monogramm / Logo-Platzhalter (S & O) -->
+          <a href="#top" class="flex items-center space-x-2 group" aria-label="Startseite">
+            <div class="w-10 h-10 rounded-full border border-sage-dark/40 flex items-center justify-center transition-colors group-hover:border-sage-dark group-hover:bg-sage-light/30">
+              <span class="font-serif text-lg tracking-wider text-sage-deep font-medium">S<span class="text-sage text-sm mx-0.5">&amp;</span>O</span>
             </div>
-        </div>
+          </a>
 
-        <!-- Mobile Navigation Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sage-light/60 px-4 pt-2 pb-6 space-y-3">
-            <a href="#willkommen" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_welcome">Willkommen</a>
-            <a href="#programm" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_schedule">Ablauf</a>
-            <a href="#anreise" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_travel">Anreise &amp; Wohnen</a>
-            <a href="#faq" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_faq">Dresscode &amp; FAQ</a>
-            <a href="#rsvp" class="mobile-link block py-2.5 px-4 text-center rounded-full bg-sage-dark text-cream font-medium mt-2" data-i18n="nav_rsvp">Rückmeldung</a>
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex items-center space-x-7 text-sm tracking-wide text-charcoal/80">
+            <a href="#eckdaten" class="hover:text-sage-dark transition-colors" data-i18n="nav_details">Eckdaten</a>
+            <a href="#ablauf" class="hover:text-sage-dark transition-colors" data-i18n="nav_schedule">Ablauf</a>
+            <a href="#dresscode" class="hover:text-sage-dark transition-colors" data-i18n="nav_dresscode">Dresscode</a>
+            <a href="#geschenke" class="hover:text-sage-dark transition-colors" data-i18n="nav_gifts">Geschenke</a>
+            <a href="#kontakt" class="hover:text-sage-dark transition-colors" data-i18n="nav_contact">Kontakt</a>
+            <a href="#rsvp" class="px-4 py-2 rounded-full bg-sage-dark text-cream hover:bg-sage-deep transition-colors font-medium" data-i18n="nav_rsvp">RSVP</a>
+          </nav>
+
+          <!-- Sprachumschalter & Mobile Menu Button -->
+          <div class="flex items-center space-x-3">
+            <div class="flex items-center bg-sand rounded-full p-1 text-xs font-medium border border-sage-light/50" role="group" aria-label="Sprachauswahl">
+              <button onclick="setLanguage('de')" id="btn-de" class="lang-btn px-2.5 py-1 rounded-full transition-all bg-sage-dark text-cream">DE</button>
+              <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-2.5 py-1 rounded-full transition-all text-muted hover:text-charcoal">EN</button>
+              <button onclick="setLanguage('fi')" id="btn-fi" class="lang-btn px-2.5 py-1 rounded-full transition-all text-muted hover:text-charcoal">FI</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sand focus:outline-none" aria-label="Menü öffnen">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- Mobile Navigation Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sage-light/60 px-4 pt-2 pb-6 space-y-3">
+        <a href="#eckdaten" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_details">Eckdaten</a>
+        <a href="#ablauf" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_schedule">Ablauf</a>
+        <a href="#dresscode" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_dresscode">Dresscode</a>
+        <a href="#geschenke" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_gifts">Geschenke</a>
+        <a href="#kontakt" class="mobile-link block py-2 text-base text-charcoal hover:text-sage-dark" data-i18n="nav_contact">Kontakt</a>
+        <a href="#rsvp" class="mobile-link block py-2.5 px-4 text-center rounded-full bg-sage-dark text-cream font-medium mt-2" data-i18n="nav_rsvp">RSVP</a>
+      </div>
     </header>
 
     <main id="top">
-        <!-- ===================================================================== -->
-        <!-- 1. HERO-BEREICH (Namen, Datum, Ort, Live-Countdown)                   -->
-        <!-- ===================================================================== -->
-        <section class="relative pt-14 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
-            <div class="max-w-4xl mx-auto text-center">
-               
-                <!-- Minimalistisches Monogramm Groß -->
-                <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full border border-sage/40 mb-8 bg-sand/50">
-                    <span class="font-serif text-2xl md:text-3xl tracking-widest text-sage-deep">S <span class="text-sage text-xl">&amp;</span> O</span>
-                </div>
+      <!-- ===================================================================== -->
+      <!-- 1. WIR HEIRATEN!! (Hero-Bereich mit header.jpg)                       -->
+      <!-- ===================================================================== -->
+      <section class="relative pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center">
 
-                <!-- Unterzeile / Ankündigung -->
-                <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-sage-dark font-medium mb-4" data-i18n="hero_subtitle">
-                    Wir heiraten
-                </p>
+          <!-- Logo-Platzhalter (hier könnt ihr später euer fertiges Logo als <img> einfügen) -->
+          <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full border border-sage/40 mb-6 bg-sand/50">
+            <span class="font-serif text-2xl md:text-3xl tracking-widest text-sage-deep">S<span class="text-sage text-xl mx-0.5">&amp;</span>O</span>
+          </div>
 
-                <!-- Namen des Brautpaares -->
-                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-sage-deep tracking-tight mb-6">
-                    Saskia <span class="italic font-light text-sage">&amp;</span> Oliver
-                </h1>
+          <!-- Ankündigung -->
+          <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-sage-dark font-medium mb-4" data-i18n="hero_subtitle">
+            Wir heiraten!!
+          </p>
 
-                <!-- Datum & Ort (Hier eure Eckdaten anpassen) -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-base sm:text-lg text-muted mb-12">
-                    <span class="font-medium text-charcoal" data-i18n="hero_date">Samstag, 03. Juli 2027</span>
-                    <span class="hidden sm:inline text-sage">•</span>
-                    <span data-i18n="hero_location">Eino Leino -talo, Sutelantie 28, 87850 Paltaniemi (Kajaani), Finnland</span>
-                </div>
+          <!-- Namen -->
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-sage-deep tracking-tight mb-4">
+            Saskia <span class="italic font-light text-sage">&amp;</span> Olli
+          </h1>
 
-                <!-- Live-Countdown Box -->
-                <div class="max-w-xl mx-auto bg-sand/70 border border-sage-light rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
-                    <p class="text-xs uppercase tracking-[0.2em] text-muted mb-4" data-i18n="countdown_label">Bis zum großen Tag</p>
-                    <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center" id="countdown">
-                        <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
-                            <span id="cd-days" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">000</span>
-                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_days">Tage</span>
-                        </div>
-                        <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
-                            <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
-                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_hours">Std</span>
-                        </div>
-                        <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
-                            <span id="cd-minutes" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
-                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_minutes">Min</span>
-                        </div>
-                        <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
-                            <span id="cd-seconds" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
-                            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_seconds">Sek</span>
-                        </div>
-                    </div>
-                </div>
+          <!-- Datum -->
+          <p class="text-lg sm:text-xl font-medium text-charcoal tracking-wide mb-10">
+            03.07.2027
+          </p>
 
-                <!-- Stimmungsbild / Landschaftsplatzhalter -->
-                <div class="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-md aspect-[16/9] sm:aspect-[21/9] bg-sage-light/40">
-                    <!-- Hinweis: Ersetzt die src-URL gerne durch ein eigenes Foto von euch oder der Location -->
-                    <img
-src="https://upload.wikimedia.org/wikipedia/commons/8/84/Eino_Leino_-talo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
-onerror="this.onerror=null; this.src='https://placehold.co/1600x700/D9E0D7/3A4A3B?text=Saskia+%26+Oliver+%E2%80%A2+03.+Juli+2027';"
-                        alt="Eino Leino Talo"
-                        class="w-full h-full object-cover object-center opacity-95"
-                    >
-                    <div class="absolute inset-0 bg-gradient-to-t from-sage-deep/30 via-transparent to-transparent"></div>
-                </div>
+          <!-- Header-Bild (eure hochgeladene Datei header.jpg) -->
+          <div class="relative max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-md aspect-[16/9] sm:aspect-[21/9] bg-sage-light/40 mb-12">
+            <img
+              src="header.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/1600x700/D9E0D7/3A4A3B?text=Saskia+%26+Olli+%E2%80%A2+03.07.2027';"
+              alt="Saskia und Olli"
+              class="w-full h-full object-cover object-center"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-sage-deep/25 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- Live-Countdown Box -->
+          <div class="max-w-xl mx-auto bg-sand/70 border border-sage-light rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
+            <p class="text-xs uppercase tracking-[0.2em] text-muted mb-4" data-i18n="countdown_label">Bis zum großen Tag</p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center" id="countdown">
+              <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
+                <span id="cd-days" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">000</span>
+                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_days">Tage</span>
+              </div>
+              <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
+                <span id="cd-hours" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
+                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_hours">Std</span>
+              </div>
+              <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
+                <span id="cd-minutes" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
+                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_minutes">Min</span>
+              </div>
+              <div class="bg-cream rounded-xl py-3 px-2 border border-sage-light/40">
+                <span id="cd-seconds" class="block font-serif text-3xl sm:text-4xl text-sage-deep font-medium">00</span>
+                <span class="text-[11px] sm:text-xs uppercase tracking-wider text-muted" data-i18n="cd_seconds">Sek</span>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- ===================================================================== -->
-        <!-- 2. ÜBER UNS / WILLKOMMENSGRUSS                                         -->
-        <!-- ===================================================================== -->
-        <section id="willkommen" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sand/50 border-y border-sage-light/40">
-            <div class="max-w-3xl mx-auto text-center">
-                <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="welcome_tag">Schön, dass ihr da seid</span>
-                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-6" data-i18n="welcome_title">
-                    Ein Wochenende zwischen Wald und See
-                </h2>
-                <div class="w-12 h-px bg-sage/50 mx-auto mb-8"></div>
-                <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed mb-6" data-i18n="welcome_p1">
-                    Liebe Familie, liebe Freunde, wir freuen uns riesig darauf, unsere Hochzeit gemeinsam mit euch zu feiern! Da viele von euch eine weite Reise auf sich nehmen, haben wir hier alle wichtigen Informationen rund um unser Hochzeitswochenende zusammengestellt.
-                </p>
-                <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed" data-i18n="welcome_p2">
-                    Freut euch auf entspannte Sommertage in der Natur, gutes Essen, lange Abende unter der Mitternachtssonne und hoffentlich den ein oder anderen Sprung in den See.
-                </p>
+          <!-- Einladungstext -->
+          <div class="max-w-2xl mx-auto text-base sm:text-lg text-charcoal/85 leading-relaxed space-y-4">
+            <p data-i18n="welcome_p1">Mit großer Freude möchten wir euch zu unserem Hochzeitstag einladen.</p>
+            <p data-i18n="welcome_p2">Gemeinsam mit euch möchten wir einen unvergesslichen Tag voller Liebe, Freude und schöner Erinnerungen erleben.</p>
+            <p data-i18n="welcome_p3">Wir freuen uns darauf, diesen besonderen Moment mit euch zu feiern!</p>
+            <p class="font-serif text-2xl text-sage-deep pt-2">Saskia &amp; Olli</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 2. DIE WICHTIGSTEN ECKDATEN                                           -->
+      <!-- ===================================================================== -->
+      <section id="eckdaten" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sand/60 border-y border-sage-light/40">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-14">
+            <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="details_tag">Auf einen Blick</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep" data-i18n="details_title">Die wichtigsten Eckdaten</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+            <div class="bg-cream rounded-2xl p-6 border border-sage-light/60 shadow-sm">
+              <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-1" data-i18n="detail_date_label">Datum der Hochzeit</span>
+              <p class="font-serif text-2xl text-sage-deep" data-i18n="detail_date_val">Samstag, 03. Juli 2027</p>
             </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- 3. ABLAUF & PROGRAMM                                                  -->
-        <!-- ===================================================================== -->
-        <section id="programm" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-16">
-                    <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="schedule_tag">Zeitplan</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="schedule_title">Ablauf des Wochenendes</h2>
-                    <p class="text-muted text-sm sm:text-base max-w-xl mx-auto" data-i18n="schedule_subtitle">
-                        Alle Uhrzeiten dienen als Orientierung – im Sommer in Finnland lassen wir uns treiben.
-                    </p>
-                </div>
-
-                <!-- Tag 1: Freitag (Optionales Get-Together) -->
-                <div class="mb-12">
-                    <h3 class="font-serif text-2xl text-sage-dark border-b border-sage-light pb-3 mb-6" data-i18n="day1_heading">
-                        Freitag, 02. Juli 2027 – Ankommen
-                    </h3>
-                    <div class="space-y-6">
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-                            <span class="font-medium text-sage-dark w-28 shrink-0">18:00 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day1_item1_title">Entspanntes Zusammenkommen am Steg</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day1_item1_desc">Für alle, die bereits am Freitag anreisen: Wir starten das Wochenende ganz ungezwungen mit Snacks, Getränken und Sauna am See.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tag 2: Samstag (Hochzeitstag) -->
-                <div class="mb-12">
-                    <h3 class="font-serif text-2xl text-sage-dark border-b border-sage-light pb-3 mb-6" data-i18n="day2_heading">
-                        Samstag, 03. Juli 2027 – Unser Hochzeitstag
-                    </h3>
-                    <div class="space-y-8 relative before:hidden sm:before:block before:content-[''] before:absolute before:left-[5.5rem] before:top-2 before:bottom-2 before:w-px before:bg-sage-light">
-                       
-                        <!-- Station 1 -->
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-12 relative">
-                            <span class="font-medium text-sage-dark w-24 shrink-0">14:00 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day2_item1_title">Ankunft &amp; Begrüßungsdrink</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day2_item1_desc">Ankommen an der Location (Eino-Leino-Talo) bei einem erfrischenden Aperitif im Garten.</p>
-                            </div>
-                        </div>
-
-                        <!-- Station 2 -->
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-12 relative">
-                            <span class="font-medium text-sage-dark w-24 shrink-0">15:00 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day2_item2_title">Freie Trauung unter freiem Himmel</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day2_item2_desc">Auf der Wiese direkt am Wasser geben wir uns das Ja-Wort.</p>
-                            </div>
-                        </div>
-
-                        <!-- Station 3 -->
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-12 relative">
-                            <span class="font-medium text-sage-dark w-24 shrink-0">16:00 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day2_item3_title">Kaffee, Kuchen &amp; Gratulation</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day2_item3_desc">Zeit für Umarmungen, sommerliche Beeren-Torte, Musik und gemeinsame Fotos.</p>
-                            </div>
-                        </div>
-
-                        <!-- Station 4 -->
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-12 relative">
-                            <span class="font-medium text-sage-dark w-24 shrink-0">18:30 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day2_item4_title">Abendessen im Festsaal</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day2_item4_desc">Ein saisonales nordisches Menü mit regionalen Zutaten, begleitet von guten Gesprächen und Beiträgen.</p>
-                            </div>
-                        </div>
-
-                        <!-- Station 5 -->
-                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-12 relative">
-                            <span class="font-medium text-sage-dark w-24 shrink-0">22:00 Uhr</span>
-                            <div>
-                                <h4 class="font-medium text-charcoal text-lg" data-i18n="day2_item5_title">Tanz, Lagerfeuer &amp; weiße Nacht</h4>
-                                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day2_item5_desc">Wir feiern gemeinsam in die helle finnische Sommernacht hinein.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tag 3: Sonntag -->
-                <div>
-                    <h3 class="font-serif text-2xl text-sage-dark border-b border-sage-light pb-3 mb-6" data-i18n="day3_heading">
-                        Sonntag, 04. Juli 2027 – Ausklang
-                    </h3>
-                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
-                        <span class="font-medium text-sage-dark w-28 shrink-0">10:30 Uhr</span>
-                        <div>
-                            <h4 class="font-medium text-charcoal text-lg" data-i18n="day3_item1_title">Gemeinsames Frühstück</h4>
-                            <p class="text-muted text-sm sm:text-base mt-1" data-i18n="day3_item1_desc">Bevor es für euch wieder auf die Heimreise geht, stärken wir uns noch einmal gemeinsam bei Kaffee und Zimtschnecken.</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-cream rounded-2xl p-6 border border-sage-light/60 shadow-sm">
+              <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-1" data-i18n="detail_time_label">Uhrzeit der Trauung</span>
+              <p class="font-serif text-2xl text-sage-deep" data-i18n="detail_time_val">14:00 Uhr</p>
             </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- 4. ANREISE & UNTERKÜNFTE                                              -->
-        <!-- ===================================================================== -->
-        <section id="anreise" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-sand/60 border-y border-sage-light/40">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-16">
-                    <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="travel_tag">Gut ankommen</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="travel_title">Anreise &amp; Unterkünfte</h2>
-                    <p class="text-muted text-sm sm:text-base max-w-2xl mx-auto" data-i18n="travel_subtitle">
-                        Unsere Location liegt idyllisch mitten in der Natur – hier findet ihr die besten Wege dorthin sowie Übernachtungsmöglichkeiten in der Nähe.
-                    </p>
-                </div>
-
-                <!-- 3-Spalten-Raster für Anreise -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                    <!-- Karte 1: Flug & Zug -->
-                    <div class="bg-cream rounded-2xl p-7 border border-sage-light/60 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-sage-light/50 text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-                            </div>
-                            <h3 class="font-serif text-2xl text-sage-deep mb-3" data-i18n="travel_card1_title">Flug &amp; Bahn</h3>
-                            <p class="text-sm text-charcoal/80 leading-relaxed mb-4" data-i18n="travel_card1_desc">
-                                Der nächstgelegene internationale Flughafen ist Helsinki-Vantaa (HEL). Von dort fahren regelmäßig komfortable Züge (VR) in ca. 6 Stunden Richtung Kainuu-Region.
-                            </p>
-                        </div>
-                        <p class="text-xs text-sage-dark font-medium" data-i18n="travel_card1_note">Tipp: Zugtickets frühzeitig über vr.fi buchen.</p>
-                    </div>
-
-                    <!-- Karte 2: Mietwagen & Shuttle -->
-                    <div class="bg-cream rounded-2xl p-7 border border-sage-light/60 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-sage-light/50 text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                            </div>
-                            <h3 class="font-serif text-2xl text-sage-deep mb-3" data-i18n="travel_card2_title">Mietwagen &amp; Shuttle</h3>
-                            <p class="text-sm text-charcoal/80 leading-relaxed mb-4" data-i18n="travel_card2_desc">
-                                Am Hochzeitstag organisieren wir einen Sammel-Shuttle von den empfohlenen Hotels zur Location und nachts wieder zurück. Parkplätze vor Ort sind ausreichend vorhanden.
-                            </p>
-                        </div>
-                        <p class="text-xs text-sage-dark font-medium" data-i18n="travel_card2_note">Shuttle-Bedarf bitte im RSVP angeben.</p>
-                    </div>
-
-                    <!-- Karte 3: Unterkünfte -->
-                    <div class="bg-cream rounded-2xl p-7 border border-sage-light/60 shadow-sm flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-sage-light/50 text-sage-dark flex items-center justify-center mb-5">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                            </div>
-                            <h3 class="font-serif text-2xl text-sage-deep mb-3" data-i18n="travel_card3_title">Hotels &amp; Mökkis</h3>
-                            <p class="text-sm text-charcoal/80 leading-relaxed mb-4" data-i18n="travel_card3_desc">
-                                Im nahegelegenen Kajaani gibt es verschiedene Hotels ca. 15 Autominuten von unserer Location entfernt. Alternativ gibt es wunderschöne Ferienhäuser (Mökkis) direkt am See.
-                            </p>
-                        </div>
-                        <p class="text-xs text-sage-dark font-medium" data-i18n="travel_card3_note">Buchungscode: „Saskia &amp; Oliver 2027“</p>
-                    </div>
-                </div>
-
-                <!-- Adress-Hinweis Box -->
-                <div class="bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div>
-                        <span class="text-xs uppercase tracking-wider text-sage font-medium" data-i18n="location_label">Adresse der Location</span>
-                        <h4 class="font-serif text-xl sm:text-2xl text-sage-deep mt-1">Järvikartano / Gutshof am See</h4>
-                        <p class="text-sm text-muted">Rantatie 42, 57100 Savonlinna, Finnland (Platzhalter-Adresse)</p>
-                    </div>
-<a href="https://maps.google.com/?q=Savonlinna+Finland" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-full border border-sage-dark text-sage-dark hover:bg-sage-dark hover:text-cream transition-colors text-sm font-medium" data-i18n="location_map_btn">
-                        Auf Karte ansehen
-                    </a>
-                </div>
+            <div class="bg-cream rounded-2xl p-6 border border-sage-light/60 shadow-sm">
+              <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-1" data-i18n="detail_venue_label">Ort der Trauung</span>
+              <p class="font-serif text-2xl text-sage-deep">Eino-Leino-Talo</p>
             </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- 5. DRESSCODE & FAQ (MIT AKKORDEON)                                    -->
-        <!-- ===================================================================== -->
-        <section id="faq" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-14">
-                    <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="faq_tag">Gut zu wissen</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="faq_title">Dresscode &amp; Häufige Fragen</h2>
-                </div>
-
-                <!-- Dresscode Highlight Box -->
-                <div class="bg-sage-light/30 border border-sage-light rounded-2xl p-6 sm:p-8 mb-12 text-center">
-                    <h3 class="font-serif text-2xl text-sage-deep mb-2" data-i18n="dresscode_title">Dresscode: Summer Garden Chic</h3>
-                    <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed max-w-xl mx-auto" data-i18n="dresscode_desc">
-                        Festlich-sommerlich, luftig und gerne in hellen, natürlichen Farben. Da wir auf der Wiese feiern, empfehlen wir statt Pfennigabsätzen lieber Blockabsätze, Wedges oder schicke flache Schuhe – und eine leichte Jacke für den Abend.
-                    </p>
-                </div>
-
-                <!-- FAQ Akkordeon -->
-                <div class="space-y-4" id="faq-container">
-                   
-                    <!-- Frage 1: Wetter -->
-                    <div class="faq-item border border-sage-light rounded-xl bg-cream overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-                            <span class="font-medium text-charcoal text-base sm:text-lg" data-i18n="faq1_q">Wie ist das Wetter im Juli in Finnland?</span>
-                            <span class="faq-icon text-sage-dark text-2xl font-light leading-none">+</span>
-                        </button>
-                        <div class="faq-content">
-                            <div class="faq-inner px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed" data-i18n="faq1_a">
-                                Der Juli ist der wärmste Sommermonat in Finnland mit angenehmen Temperaturen zwischen 20 °C und 26 °C und bis zu 19 Stunden Tageslicht. Abends am Wasser kann es dennoch etwas abkühlen – packt also gerne einen Pullover oder Schal ein (und Badesachen für die Sauna!).
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Frage 2: Geschenke -->
-                    <div class="faq-item border border-sage-light rounded-xl bg-cream overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-                            <span class="font-medium text-charcoal text-base sm:text-lg" data-i18n="faq2_q">Was wünschen wir uns zur Hochzeit?</span>
-                            <span class="faq-icon text-sage-dark text-2xl font-light leading-none">+</span>
-                        </button>
-                        <div class="faq-content">
-                            <div class="faq-inner px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed" data-i18n="faq2_a">
-                                Dass ihr den weiten Weg nach Finnland auf euch nehmt, um diesen Tag mit uns zu verbringen, ist für uns das allergrößte Geschenk! Wer uns darüber hinaus eine Freude machen möchte, unterstützt damit unsere geplante Hochzeitsreise.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Frage 3: Kinder -->
-                    <div class="faq-item border border-sage-light rounded-xl bg-cream overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-                            <span class="font-medium text-charcoal text-base sm:text-lg" data-i18n="faq3_q">Sind Kinder herzlich willkommen?</span>
-                            <span class="faq-icon text-sage-dark text-2xl font-light leading-none">+</span>
-                        </button>
-                        <div class="faq-content">
-                            <div class="faq-inner px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed" data-i18n="faq3_a">
-                                Ja, sehr gerne! Gebt bei eurer Rückmeldung im RSVP-Formular einfach kurz an, mit wie vielen Kindern ihr anreist, damit wir entsprechend planen können. Bitte beachtet, dass die Location direkt am offenen Wasser liegt.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Frage 4: Trauzeugen & Beiträge -->
-                    <div class="faq-item border border-sage-light rounded-xl bg-cream overflow-hidden">
-                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-                            <span class="font-medium text-charcoal text-base sm:text-lg" data-i18n="faq4_q">An wen wenden wir uns bei Fragen oder Beiträgen?</span>
-                            <span class="faq-icon text-sage-dark text-2xl font-light leading-none">+</span>
-                        </button>
-                        <div class="faq-content">
-                            <div class="faq-inner px-6 pb-5 text-sm sm:text-base text-muted leading-relaxed" data-i18n="faq4_a">
-Unsere Trauzeugen Viola &amp; Justus koordinieren alle Überraschungen, Reden und organisatorischen Fragen rund um den Tag. Ihr erreicht sie per E-Mail unter trauzeugen@beispiel-hochzeit.de oder telefonisch unter +49 170 0000000.
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <div class="bg-cream rounded-2xl p-6 border border-sage-light/60 shadow-sm">
+              <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-1" data-i18n="detail_party_label">Anschließende Feier</span>
+              <p class="font-serif text-2xl text-sage-deep" data-i18n="detail_party_val">Direkt im Anschluss vor Ort</p>
             </div>
-        </section>
+          </div>
 
-        <!-- ===================================================================== -->
-        <!-- 6. INTERAKTIVES RSVP-FORMULAR                                         -->
-        <!-- ===================================================================== -->
-        <section id="rsvp" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-sage-deep text-cream">
-            <div class="max-w-2xl mx-auto">
-                <div class="text-center mb-12">
-                    <span class="text-xs uppercase tracking-[0.2em] text-sage-light block mb-3" data-i18n="rsvp_tag">Rückmeldung</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-cream mb-4" data-i18n="rsvp_title">Feiert ihr mit uns?</h2>
-                    <p class="text-sage-light/90 text-sm sm:text-base" data-i18n="rsvp_subtitle">
-                        Bitte gebt uns bis zum <strong>31. März 2027</strong> Bescheid, ob wir mit euch rechnen dürfen.
-                    </p>
-                </div>
-
-                <!-- Formular Container -->
-                <div class="bg-cream text-charcoal rounded-2xl p-6 sm:p-10 shadow-xl">
-                    <form id="rsvp-form" class="space-y-6">
-                       
-                        <!-- Name(n) -->
-                        <div>
-                            <label for="guest-name" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="form_name_label">Vor- und Nachname(n) *</label>
-                            <input type="text" id="guest-name" required placeholder="z. B. Maria &amp; Jonas Muster" class="w-full px-4 py-3 rounded-xl border border-sage-light bg-sand/30 focus:bg-cream focus:outline-none focus:border-sage-dark transition-colors">
-                        </div>
-
-                        <!-- Zu- oder Absage -->
-                        <div>
-                            <label class="block text-sm font-medium text-charcoal mb-2" data-i18n="form_attending_label">Seid ihr dabei? *</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="attending" value="yes" checked class="peer sr-only">
-                                    <div class="p-3.5 rounded-xl border border-sage-light text-center text-sm font-medium peer-checked:bg-sage-dark peer-checked:text-cream peer-checked:border-sage-dark transition-all" data-i18n="form_yes">
-                                        Ja, wir kommen sehr gerne!
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="attending" value="no" class="peer sr-only">
-                                    <div class="p-3.5 rounded-xl border border-sage-light text-center text-sm font-medium peer-checked:bg-sage-dark peer-checked:text-cream peer-checked:border-sage-dark transition-all" data-i18n="form_no">
-                                        Leider können wir nicht dabei sein
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Personenanzahl & Freitags-Anreise -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="guest-count" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="form_guests_label">Anzahl Personen</label>
-                                <select id="guest-count" class="w-full px-4 py-3 rounded-xl border border-sage-light bg-sand/30 focus:bg-cream focus:outline-none focus:border-sage-dark">
-                                    <option value="1">1 Person</option>
-                                    <option value="2" selected>2 Personen</option>
-                                    <option value="3">3 Personen</option>
-                                    <option value="4">4 Personen</option>
-                                    <option value="5">5+ Personen</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="friday-arrival" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="form_friday_label">Freitag (Get-Together)?</label>
-                                <select id="friday-arrival" class="w-full px-4 py-3 rounded-xl border border-sage-light bg-sand/30 focus:bg-cream focus:outline-none focus:border-sage-dark">
-                                    <option value="yes" data-i18n="form_friday_yes">Ja, wir sind ab Freitag da</option>
-                                    <option value="no" data-i18n="form_friday_no">Nein, erst am Samstag</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Essenswünsche & Allergien -->
-                        <div>
-                            <label for="dietary" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="form_dietary_label">Essenswünsche / Allergien / Unverträglichkeiten</label>
-                            <input type="text" id="dietary" placeholder="Vegetarisch, vegan, glutenfrei, Nussallergie ..." class="w-full px-4 py-3 rounded-xl border border-sage-light bg-sand/30 focus:bg-cream focus:outline-none focus:border-sage-dark transition-colors">
-                        </div>
-
-                        <!-- Nachricht / Musikwunsch -->
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-charcoal mb-1.5" data-i18n="form_msg_label">Nachricht an uns oder Songwunsch für die Tanzfläche</label>
-                            <textarea id="message" rows="3" placeholder="Wir freuen uns auf euch! Und spielt unbedingt..." class="w-full px-4 py-3 rounded-xl border border-sage-light bg-sand/30 focus:bg-cream focus:outline-none focus:border-sage-dark transition-colors"></textarea>
-                        </div>
-
-                        <!-- Absenden Button -->
-                        <button type="submit" class="w-full py-4 px-6 rounded-full bg-sage-dark hover:bg-sage-deep text-cream font-medium tracking-wide transition-colors shadow-sm" data-i18n="form_submit">
-                            Rückmeldung absenden
-                        </button>
-                    </form>
-
-                    <!-- Bestätigungsmeldung (wird nach dem Absenden eingeblendet) -->
-                    <div id="rsvp-success" class="hidden text-center py-8 space-y-4">
-                        <div class="w-14 h-14 rounded-full bg-sage-light/60 text-sage-dark flex items-center justify-center mx-auto">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        </div>
-                        <h3 class="font-serif text-3xl text-sage-deep" data-i18n="success_title">Vielen Dank für eure Rückmeldung!</h3>
-                        <p id="success-summary" class="text-sm sm:text-base text-muted max-w-md mx-auto leading-relaxed"></p>
-                        <button type="button" onclick="resetRsvpForm()" class="mt-4 inline-block text-xs uppercase tracking-wider text-sage-dark underline hover:text-sage-deep" data-i18n="success_reset">
-                            Weitere Rückmeldung eingeben
-                        </button>
-                    </div>
-                </div>
+          <!-- Adresse & Google Maps Link -->
+          <div class="bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+            <div class="text-center sm:text-left">
+              <span class="text-xs uppercase tracking-wider text-sage font-medium" data-i18n="location_label">Adresse der Location</span>
+              <h3 class="font-serif text-xl sm:text-2xl text-sage-deep mt-1">Eino-Leino-Talo</h3>
+              <p class="text-sm text-muted">Sutelantie 28, 87850 Paltaniemi (Kajaani), Finnland</p>
             </div>
-        </section>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Eino-Leino-Talo,+Sutelantie+28,+87850+Paltaniemi,+Finland"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto text-center px-6 py-3 rounded-full border border-sage-dark text-sage-dark hover:bg-sage-dark hover:text-cream transition-colors text-sm font-medium"
+              data-i18n="location_map_btn"
+            >
+              Auf Google Maps öffnen
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 3. ABLAUF DES HOCHZEITSTAGES                                          -->
+      <!-- ===================================================================== -->
+      <section id="ablauf" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-14">
+            <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="schedule_tag">Samstag, 03. Juli 2027</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="schedule_title">Ablauf des Hochzeitstages</h2>
+            <p class="text-muted text-sm sm:text-base" data-i18n="schedule_subtitle">
+              14:00 Uhr Trauung mit anschließendem Programm und Hochzeitsfeier
+            </p>
+          </div>
+
+          <div class="space-y-8 relative before:hidden sm:before:block before:content-[''] before:absolute before:left-[6.2rem] before:top-2 before:bottom-2 before:w-px before:bg-sage-light">
+            <!-- Punkt 1 -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10 relative">
+              <span class="font-medium text-sage-dark w-24 shrink-0">14:00 Uhr</span>
+              <div>
+                <h3 class="font-serif text-2xl text-sage-deep" data-i18n="sched_1_title">Die Trauung</h3>
+                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="sched_1_desc">Wir geben uns im idyllischen Rahmen des Eino-Leino-Talo das Ja-Wort.</p>
+              </div>
+            </div>
+
+            <!-- Punkt 2 -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10 relative">
+              <span class="font-medium text-sage-dark w-24 shrink-0" data-i18n="sched_2_time">Im Anschluss</span>
+              <div>
+                <h3 class="font-serif text-2xl text-sage-deep" data-i18n="sched_2_title">Der Empfang</h3>
+                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="sched_2_desc">Gemeinsam anstoßen, gratulieren und den Sommer am Oulujärvi genießen.</p>
+              </div>
+            </div>
+
+            <!-- Punkt 3 -->
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10 relative">
+              <span class="font-medium text-sage-dark w-24 shrink-0" data-i18n="sched_3_time">Danach</span>
+              <div>
+                <h3 class="font-serif text-2xl text-sage-deep" data-i18n="sched_3_title">Die Hochzeitsfeier</h3>
+                <p class="text-muted text-sm sm:text-base mt-1" data-i18n="sched_3_desc">Im Anschluss möchten wir gemeinsam mit euch anstoßen, genießen und unseren besonderen Tag feiern.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 4. DRESSCODE                                                          -->
+      <!-- ===================================================================== -->
+      <section id="dresscode" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sand/60 border-y border-sage-light/40">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="dress_tag">Kleidung</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="dress_title">Dresscode</h2>
+          <div class="inline-block px-6 py-2 rounded-full bg-cream border border-sage-light text-sage-dark font-serif text-2xl sm:text-3xl mb-6">
+            Summer Chic
+          </div>
+          <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-xl mx-auto" data-i18n="dress_desc">
+            Kommt so, dass ihr euch wohlfühlt und den finnischen Sommer genießen könnt – festlich, leicht und gerne mit einer Jacke oder einem Tuch für die späten Stunden am See.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 5. RSVP (Zu- oder Absage per Web3Forms E-Mail)                        -->
+      <!-- ===================================================================== -->
+      <section id="rsvp" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-12">
+            <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="rsvp_tag">Rückmeldung</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="rsvp_title">RSVP</h2>
+            <p class="text-muted text-sm sm:text-base" data-i18n="rsvp_subtitle">
+              Bitte gebt uns direkt über das Formular Bescheid, ob ihr unseren großen Tag mit uns feiern könnt.
+            </p>
+          </div>
+
+          <form
+            id="rsvp-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            class="bg-sand/70 border border-sage-light rounded-3xl p-6 sm:p-10 shadow-sm space-y-6"
+          >
+            <!-- WICHTIG: Hier euren kostenlosen Access Key von web3forms.com eintragen! -->
+            <input type="hidden" name="access_key" id="web3forms-key" value="DEIN_WEB3FORMS_ACCESS_KEY">
+            <input type="hidden" name="subject" value="Neue RSVP-Rückmeldung: Hochzeit Saskia & Olli">
+            <input type="hidden" name="from_name" value="Hochzeits-Website Saskia & Olli">
+
+            <!-- Vor- und Nachname -->
+            <div>
+              <label for="rsvp-name" class="block text-sm font-medium text-sage-deep mb-2" data-i18n="rsvp_name_label">Vor- und Nachname *</label>
+              <input
+                type="text"
+                id="rsvp-name"
+                name="name"
+                required
+                placeholder="z. B. Maria Musterfrau"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light text-charcoal focus:outline-none focus:border-sage-dark focus:ring-1 focus:ring-sage-dark"
+              >
+            </div>
+
+            <!-- Zu- oder Absage -->
+            <div>
+              <span class="block text-sm font-medium text-sage-deep mb-2" data-i18n="rsvp_attend_label">Seid ihr dabei? *</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center space-x-3 p-3.5 rounded-xl bg-cream border border-sage-light cursor-pointer hover:border-sage-dark transition-colors">
+                  <input type="radio" name="attendance" value="Ich komme" required class="accent-sage-dark w-4 h-4">
+                  <span class="text-sm text-charcoal" data-i18n="rsvp_yes">Ich komme</span>
+                </label>
+                <label class="flex items-center space-x-3 p-3.5 rounded-xl bg-cream border border-sage-light cursor-pointer hover:border-sage-dark transition-colors">
+                  <input type="radio" name="attendance" value="Ich kann leider nicht kommen" class="accent-sage-dark w-4 h-4">
+                  <span class="text-sm text-charcoal" data-i18n="rsvp_no">Ich kann leider nicht kommen</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Anzahl der Personen -->
+            <div>
+              <label for="rsvp-guests" class="block text-sm font-medium text-sage-deep mb-2" data-i18n="rsvp_guests_label">Anzahl der Personen</label>
+              <input
+                type="number"
+                id="rsvp-guests"
+                name="guests"
+                min="1"
+                max="10"
+                value="1"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light text-charcoal focus:outline-none focus:border-sage-dark focus:ring-1 focus:ring-sage-dark"
+              >
+            </div>
+
+            <!-- Vegetarisch / Vegan -->
+            <div>
+              <label for="rsvp-diet" class="block text-sm font-medium text-sage-deep mb-2" data-i18n="rsvp_diet_label">Essenspräferenz</label>
+              <select
+                id="rsvp-diet"
+                name="diet"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light text-charcoal focus:outline-none focus:border-sage-dark focus:ring-1 focus:ring-sage-dark"
+              >
+                <option value="Keine Besonderheiten" data-i18n="diet_none">Keine Besonderheiten</option>
+                <option value="Vegetarisch" data-i18n="diet_veg">Vegetarisch</option>
+                <option value="Vegan" data-i18n="diet_vegan">Vegan</option>
+              </select>
+            </div>
+
+            <!-- Unverträglichkeiten oder besondere Essenswünsche -->
+            <div>
+              <label for="rsvp-allergies" class="block text-sm font-medium text-sage-deep mb-2" data-i18n="rsvp_allergies_label">Unverträglichkeiten oder besondere Essenswünsche</label>
+              <textarea
+                id="rsvp-allergies"
+                name="allergies"
+                rows="3"
+                placeholder="z. B. Laktoseintoleranz, Nussallergie, Kinderstuhl benötigt ..."
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-light text-charcoal focus:outline-none focus:border-sage-dark focus:ring-1 focus:ring-sage-dark"
+              ></textarea>
+            </div>
+
+            <!-- Senden-Button -->
+            <button
+              type="submit"
+              id="rsvp-submit-btn"
+              class="w-full py-3.5 rounded-full bg-sage-dark text-cream font-medium hover:bg-sage-deep transition-colors shadow-sm"
+              data-i18n="rsvp_submit"
+            >
+              Rückmeldung absenden
+            </button>
+
+            <!-- Statusmeldung -->
+            <div id="rsvp-status" class="hidden rounded-xl p-4 text-sm text-center font-medium"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 6. GESCHENKE                                                          -->
+      <!-- ===================================================================== -->
+      <section id="geschenke" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-sand/60 border-y border-sage-light/40">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="gifts_tag">Wünsche</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-6" data-i18n="gifts_title">Geschenke</h2>
+          <p class="font-serif italic text-xl sm:text-2xl text-charcoal/90 leading-relaxed" data-i18n="gifts_desc">
+            „Das schönste Geschenk ist es für uns, diesen besonderen Tag gemeinsam mit euch zu verbringen. Wenn ihr uns darüber hinaus eine Freude machen möchtet, freuen wir uns über einen kleinen Beitrag zu unserer gemeinsamen Zukunft.“
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- 7. KONTAKT & TRAUZEUGEN                                               -->
+      <!-- ===================================================================== -->
+      <section id="kontakt" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <span class="text-xs uppercase tracking-[0.2em] text-sage font-medium block mb-3" data-i18n="contact_tag">Fragen &amp; Organisation</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-sage-deep mb-4" data-i18n="contact_title">Kontakt</h2>
+          <p class="text-base sm:text-lg text-charcoal/85 max-w-xl mx-auto mb-12" data-i18n="contact_desc">
+            „Falls ihr noch Fragen habt, könnt ihr euch jederzeit bei uns melden.“
+          </p>
+
+          <h3 class="font-serif text-2xl sm:text-3xl text-sage-dark mb-8" data-i18n="witnesses_title">Unsere Trauzeugen</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <!-- Trauzeuge 1 -->
+            <div class="bg-sand/70 border border-sage-light rounded-2xl p-6 shadow-sm">
+              <h4 class="font-serif text-2xl text-sage-deep mb-1">Justus Mueller</h4>
+              <p class="text-xs uppercase tracking-wider text-sage mb-3" data-i18n="witness_male">Trauzeuge</p>
+              <!-- Bitte hier die echte Handynummer eintragen -->
+              <a href="tel:+43000000000" class="text-sm font-medium text-sage-dark hover:underline">+43 / +49 XXX XXXXXXX</a>
+            </div>
+
+            <!-- Trauzeugin 2 -->
+            <div class="bg-sand/70 border border-sage-light rounded-2xl p-6 shadow-sm">
+              <h4 class="font-serif text-2xl text-sage-deep mb-1">Viola Kolek</h4>
+              <p class="text-xs uppercase tracking-wider text-sage mb-3" data-i18n="witness_female">Trauzeugin</p>
+              <!-- Bitte hier die echte Handynummer eintragen -->
+              <a href="tel:+43000000000" class="text-sm font-medium text-sage-dark hover:underline">+43 / +49 XXX XXXXXXX</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- FOOTER                                                                -->
-    <!-- ===================================================================== -->
-    <footer class="bg-cream border-t border-sage-light/60 py-12 px-4 text-center">
-        <div class="w-10 h-10 rounded-full border border-sage-dark/30 flex items-center justify-center mx-auto mb-4">
-            <span class="font-serif text-base tracking-wider text-sage-deep">S<span class="text-sage text-xs mx-0.5">&amp;</span>O</span>
-        </div>
-        <p class="font-serif text-xl text-sage-deep mb-1">Saskia &amp; Oliver</p>
-        <p class="text-xs text-muted tracking-wider uppercase" data-i18n="footer_date">03. Juli 2027 • Finnland</p>
+    <!-- FOOTER -->
+    <footer class="bg-sage-deep text-cream/80 py-10 px-4 text-center text-sm">
+      <p class="font-serif text-2xl text-cream mb-1">Saskia &amp; Olli</p>
+      <p class="text-xs tracking-widest uppercase text-sage-light">03. Juli 2027 • Eino-Leino-Talo • Paltaniemi, Finnland</p>
     </footer>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: COUNTDOWN, MEHRSPRACHIGKEIT (DE/EN/FI), FAQ & FORMULAR    -->
-    <!-- ===================================================================== -->
-    <script>
-        // -------------------------------------------------------------------
-        // 1. HOCHZEITSDATUM FÜR COUNTDOWN ANPASSEN (Format: YYYY-MM-DDTHH:MM:SS)
-        // -------------------------------------------------------------------
-        const WEDDING_DATE = new Date('2027-07-03T15:00:00').getTime();
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: Passwort, Countdown, Menü, Sprachen & Web3Forms           -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. EINFACHER PASSWORT-SCHUTZ (Hier Passwort nach Wunsch anpassen)
+    const GUEST_PASSWORD = "paltaniemi2027";
+    const pwGate = document.getElementById('password-gate');
+    const siteContent = document.getElementById('site-content');
+    const pwForm = document.getElementById('password-form');
+    const pwInput = document.getElementById('password-input');
+    const pwError = document.getElementById('password-error');
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = WEDDING_DATE - now;
+    if (sessionStorage.getItem('wedding_unlocked') === 'true') {
+      pwGate.classList.add('hidden');
+      siteContent.classList.remove('hidden');
+    }
 
-            if (distance < 0) {
-                document.getElementById('cd-days').innerText = '0';
-                document.getElementById('cd-hours').innerText = '00';
-                document.getElementById('cd-minutes').innerText = '00';
-                document.getElementById('cd-seconds').innerText = '00';
-                return;
-            }
+    pwForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (pwInput.value.trim() === GUEST_PASSWORD) {
+        sessionStorage.setItem('wedding_unlocked', 'true');
+        pwGate.classList.add('hidden');
+        siteContent.classList.remove('hidden');
+        siteContent.classList.add('fade-in');
+      } else {
+        pwError.classList.remove('hidden');
+      }
+    });
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    // 2. LIVE-COUNTDOWN (03. Juli 2027, 14:00 Uhr finnische Zeit / EEST UTC+3)
+    const WEDDING_DATE = new Date("2027-07-03T14:00:00+03:00").getTime();
 
-            document.getElementById('cd-days').innerText = String(days);
-            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
-            document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
-            document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = WEDDING_DATE - now;
+
+      if (distance < 0) {
+        document.getElementById("cd-days").innerText = "000";
+        document.getElementById("cd-hours").innerText = "00";
+        document.getElementById("cd-minutes").innerText = "00";
+        document.getElementById("cd-seconds").innerText = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").innerText = String(days).padStart(3, '0');
+      document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("cd-minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("cd-seconds").innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 3. MOBILE MENU TOGGLE
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 4. RSVP-FORMULAR (Web3Forms Versand)
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpStatus = document.getElementById('rsvp-status');
+    const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+
+    rsvpForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const key = document.getElementById('web3forms-key').value.trim();
+
+      if (key === 'DEIN_WEB3FORMS_ACCESS_KEY' || key === '') {
+        rsvpStatus.className = "rounded-xl p-4 text-sm text-center font-medium bg-amber-100 text-amber-900 border border-amber-200";
+        rsvpStatus.innerText = "Hinweis: Bitte tragt im HTML-Code noch euren Web3Forms Access Key ein, damit die E-Mail versendet wird.";
+        rsvpStatus.classList.remove('hidden');
+        return;
+      }
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.innerText = "Wird gesendet...";
+
+      const formData = new FormData(rsvpForm);
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          rsvpStatus.className = "rounded-xl p-4 text-sm text-center font-medium bg-sage-light text-sage-deep border border-sage";
+          rsvpStatus.innerText = "Vielen Dank! Eure Rückmeldung wurde erfolgreich an uns gesendet.";
+          rsvpForm.reset();
+        } else {
+          rsvpStatus.className = "rounded-xl p-4 text-sm text-center font-medium bg-red-100 text-red-900 border border-red-200";
+          rsvpStatus.innerText = "Beim Senden ist leider ein Fehler aufgetreten. Bitte versucht es später erneut.";
         }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+      } catch (err) {
+        rsvpStatus.className = "rounded-xl p-4 text-sm text-center font-medium bg-red-100 text-red-900 border border-red-200";
+        rsvpStatus.innerText = "Verbindungsfehler. Bitte prüft eure Internetverbindung.";
+      } finally {
+        rsvpStatus.classList.remove('hidden');
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.innerText = "Rückmeldung absenden";
+      }
+    });
 
-        // -------------------------------------------------------------------
-        // 2. MOBILE MENÜ STEUERUNG
-        // -------------------------------------------------------------------
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+    // 5. SPRACHUMSCHALTER (DE / EN / FI)
+    const translations = {
+      de: {
+        nav_details: "Eckdaten", nav_schedule: "Ablauf", nav_dresscode: "Dresscode", nav_gifts: "Geschenke", nav_contact: "Kontakt", nav_rsvp: "RSVP",
+        pw_desc: "Bitte gebt das Gästekennwort ein, um unsere Hochzeitsseite zu öffnen.", pw_error: "Das Passwort ist leider nicht korrekt. Bitte versucht es erneut.", pw_btn: "Zur Website",
+        hero_subtitle: "Wir heiraten!!", countdown_label: "Bis zum großen Tag", cd_days: "Tage", cd_hours: "Std", cd_minutes: "Min", cd_seconds: "Sek",
+        welcome_p1: "Mit großer Freude möchten wir euch zu unserem Hochzeitstag einladen.",
+        welcome_p2: "Gemeinsam mit euch möchten wir einen unvergesslichen Tag voller Liebe, Freude und schöner Erinnerungen erleben.",
+        welcome_p3: "Wir freuen uns darauf, diesen besonderen Moment mit euch zu feiern!",
+        details_tag: "Auf einen Blick", details_title: "Die wichtigsten Eckdaten",
+        detail_date_label: "Datum der Hochzeit", detail_date_val: "Samstag, 03. Juli 2027",
+        detail_time_label: "Uhrzeit der Trauung", detail_time_val: "14:00 Uhr",
+        detail_venue_label: "Ort der Trauung", detail_party_label: "Anschließende Feier", detail_party_val: "Direkt im Anschluss vor Ort",
+        location_label: "Adresse der Location", location_map_btn: "Auf Google Maps öffnen",
+        schedule_tag: "Samstag, 03. Juli 2027", schedule_title: "Ablauf des Hochzeitstages", schedule_subtitle: "14:00 Uhr Trauung mit anschließendem Programm und Hochzeitsfeier",
+        sched_1_title: "Die Trauung", sched_1_desc: "Wir geben uns im idyllischen Rahmen des Eino-Leino-Talo das Ja-Wort.",
+        sched_2_time: "Im Anschluss", sched_2_title: "Der Empfang", sched_2_desc: "Gemeinsam anstoßen, gratulieren und den Sommer am Oulujärvi genießen.",
+        sched_3_time: "Danach", sched_3_title: "Die Hochzeitsfeier", sched_3_desc: "Im Anschluss möchten wir gemeinsam mit euch anstoßen, genießen und unseren besonderen Tag feiern.",
+        dress_tag: "Kleidung", dress_title: "Dresscode", dress_desc: "Kommt so, dass ihr euch wohlfühlt und den finnischen Sommer genießen könnt – festlich, leicht und gerne mit einer Jacke oder einem Tuch für die späten Stunden am See.",
+        rsvp_tag: "Rückmeldung", rsvp_title: "RSVP", rsvp_subtitle: "Bitte gebt uns direkt über das Formular Bescheid, ob ihr unseren großen Tag mit uns feiern könnt.",
+        rsvp_name_label: "Vor- und Nachname *", rsvp_attend_label: "Seid ihr dabei? *", rsvp_yes: "Ich komme", rsvp_no: "Ich kann leider nicht kommen",
+        rsvp_guests_label: "Anzahl der Personen", rsvp_diet_label: "Essenspräferenz", diet_none: "Keine Besonderheiten", diet_veg: "Vegetarisch", diet_vegan: "Vegan",
+        rsvp_allergies_label: "Unverträglichkeiten oder besondere Essenswünsche", rsvp_submit: "Rückmeldung absenden",
+        gifts_tag: "Wünsche", gifts_title: "Geschenke", gifts_desc: "„Das schönste Geschenk ist es für uns, diesen besonderen Tag gemeinsam mit euch zu verbringen. Wenn ihr uns darüber hinaus eine Freude machen möchtet, freuen wir uns über einen kleinen Beitrag zu unserer gemeinsamen Zukunft.“",
+        contact_tag: "Fragen & Organisation", contact_title: "Kontakt", contact_desc: "„Falls ihr noch Fragen habt, könnt ihr euch jederzeit bei uns melden.“",
+        witnesses_title: "Unsere Trauzeugen", witness_male: "Trauzeuge", witness_female: "Trauzeugin"
+      },
+      en: {
+        nav_details: "Details", nav_schedule: "Schedule", nav_dresscode: "Dress Code", nav_gifts: "Gifts", nav_contact: "Contact", nav_rsvp: "RSVP",
+        pw_desc: "Please enter the guest password to view our wedding website.", pw_error: "Incorrect password. Please try again.", pw_btn: "Enter Website",
+        hero_subtitle: "We're getting married!!", countdown_label: "Until the big day", cd_days: "Days", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Sec",
+        welcome_p1: "With great joy we invite you to celebrate our wedding day with us.",
+        welcome_p2: "Together with you, we want to experience an unforgettable day filled with love, joy, and wonderful memories.",
+        welcome_p3: "We look forward to celebrating this special moment with you!",
+        details_tag: "At a glance", details_title: "Key Details",
+        detail_date_label: "Wedding Date", detail_date_val: "Saturday, July 3, 2027",
+        detail_time_label: "Ceremony Time", detail_time_val: "2:00 PM",
+        detail_venue_label: "Venue", detail_party_label: "Reception & Party", detail_party_val: "Immediately following on site",
+        location_label: "Venue Address", location_map_btn: "Open in Google Maps",
+        schedule_tag: "Saturday, July 3, 2027", schedule_title: "Wedding Day Schedule", schedule_subtitle: "2:00 PM ceremony followed by reception and wedding celebration",
+        sched_1_title: "The Ceremony", sched_1_desc: "We say 'I do' in the idyllic setting of Eino-Leino-Talo.",
+        sched_2_time: "Afterwards", sched_2_title: "The Reception", sched_2_desc: "Toasting, congratulations, and enjoying the summer by Lake Oulujärvi.",
+        sched_3_time: "Following", sched_3_title: "The Wedding Party", sched_3_desc: "Let's raise a glass, enjoy great food, and celebrate our special day together.",
+        dress_tag: "Attire", dress_title: "Dress Code", dress_desc: "Wear something festive and comfortable for the Finnish summer – feel free to bring a light jacket for the evening by the lake.",
+        rsvp_tag: "Reply", rsvp_title: "RSVP", rsvp_subtitle: "Please let us know via the form below if you can join us.",
+        rsvp_name_label: "First and Last Name *", rsvp_attend_label: "Will you attend? *", rsvp_yes: "Joyfully accepts", rsvp_no: "Regretfully declines",
+        rsvp_guests_label: "Number of Guests", rsvp_diet_label: "Dietary Preference", diet_none: "No restrictions", diet_veg: "Vegetarian", diet_vegan: "Vegan",
+        rsvp_allergies_label: "Allergies or special dietary requests", rsvp_submit: "Send RSVP",
+        gifts_tag: "Wishes", gifts_title: "Gifts", gifts_desc: "“The greatest gift is sharing this special day with you. Should you wish to give us something extra, a small contribution toward our future together would mean a lot.”",
+        contact_tag: "Questions & Info", contact_title: "Contact", contact_desc: "“If you have any questions, feel free to reach out to us anytime.”",
+        witnesses_title: "Our Witnesses", witness_male: "Best Man", witness_female: "Maid of Honor"
+      },
+      fi: {
+        nav_details: "Tiedot", nav_schedule: "Ohjelma", nav_dresscode: "Pukukoodi", nav_gifts: "Lahjat", nav_contact: "Yhteystiedot", nav_rsvp: "RSVP",
+        pw_desc: "Syötä vierassalasana nähdäksesi hääsivustomme.", pw_error: "Väärä salasana. Yritä uudelleen.", pw_btn: "Avaa sivusto",
+        hero_subtitle: "Me menemme naimisiin!!", countdown_label: "Suureen päivään", cd_days: "Päivää", cd_hours: "Tuntia", cd_minutes: "Min", cd_seconds: "Sek",
+        welcome_p1: "Suurella ilolla kutsumme teidät juhlimaan hääpäiväämme kanssamme.",
+        welcome_p2: "Haluamme viettää yhdessä teidän kanssanne unohtumattoman päivän täynnä rakkautta, iloa ja kauniita muistoja.",
+        welcome_p3: "Odotamme innolla tätä erityistä hetkeä kanssanne!",
+        details_tag: "Lyhyesti", details_title: "Tärkeimmät tiedot",
+        detail_date_label: "Hääpäivä", detail_date_val: "Lauantai 3. heinäkuuta 2027",
+        detail_time_label: "Vihkiaika", detail_time_val: "klo 14:00",
+        detail_venue_label: "Juhlapaikka", detail_party_label: "Hääjuhla", detail_party_val: "Heti vihkimisen jälkeen paikan päällä",
+        location_label: "Osoite", location_map_btn: "Avaa Google Mapsissa",
+        schedule_tag: "Lauantai 3.7.2027", schedule_title: "Päivän ohjelma", schedule_subtitle: "Vihkiminen klo 14:00, minkä jälkeen ohjelmaa ja hääjuhla",
+        sched_1_title: "Vihkiminen", sched_1_desc: "Sanomme 'tahdon' Eino Leino -talon idyllisissä puitteissa.",
+        sched_2_time: "Sen jälkeen", sched_2_title: "Vastaanotto", sched_2_desc: "Maljojen nostoa, onnitteluja ja kesästä nauttimista Oulujärven rannalla.",
+        sched_3_time: "Myöhemmin", sched_3_title: "Hääjuhla", sched_3_desc: "Juhlimme yhdessä erityistä päiväämme hyvän ruoan ja seuran merkeissä.",
+        dress_tag: "Pukeutuminen", dress_title: "Pukukoodi", dress_desc: "Pukeutukaa juhlavasti mutta mukavasti Suomen kesään sopivasti – ota halutessasi lämmintä mukaan järvenrannan iltaan.",
+        rsvp_tag: "Ilmoittautuminen", rsvp_title: "RSVP", rsvp_subtitle: "Ilmoitathan meille alla olevalla lomakkeella, pääsetkö mukaan juhlimaan.",
+        rsvp_name_label: "Etu- ja sukunimi *", rsvp_attend_label: "Pääsetkö mukaan? *", rsvp_yes: "Osallistun", rsvp_no: "En valitettavasti pääse",
+        rsvp_guests_label: "Henkilömäärä", rsvp_diet_label: "Ruokavalio", diet_none: "Ei erityisruokavaliota", diet_veg: "Kasvisruoka", diet_vegan: "Vegaaninen",
+        rsvp_allergies_label: "Allergiat tai erityisruokavaliotoiveet", rsvp_submit: "Lähetä ilmoittautuminen",
+        gifts_tag: "Toiveet", gifts_title: "Lahjat", gifts_desc: "”Suurin lahja meille on saada viettää tämä erityinen päivä yhdessä teidän kanssanne. Jos haluatte lisäksi ilahduttaa meitä, pieni tuki yhteiseen tulevaisuuteemme ilahduttaa suuresti.”",
+        contact_tag: "Kysymykset", contact_title: "Yhteystiedot", contact_desc: "”Jos teillä on kysyttävää, voitte olla meihin yhteydessä milloin tahansa.”",
+        witnesses_title: "Kaaso ja bestman", witness_male: "Bestman", witness_female: "Kaaso"
+      }
+    };
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('bg-sage-dark', 'text-cream');
+        btn.classList.add('text-muted');
+      });
+      const activeBtn = document.getElementById(`btn-${lang}`);
+      activeBtn.classList.add('bg-sage-dark', 'text-cream');
+      activeBtn.classList.remove('text-muted');
 
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // -------------------------------------------------------------------
-        // 3. FAQ AKKORDEON INTERAKTION
-        // -------------------------------------------------------------------
-        document.querySelectorAll('.faq-toggle').forEach(button => {
-            button.addEventListener('click', () => {
-                const item = button.closest('.faq-item');
-                item.classList.toggle('active');
-            });
-        });
-
-        // -------------------------------------------------------------------
-        // 4. RSVP FORMULAR LOGIK (Mit direkter Bestätigungsmeldung)
-        // -------------------------------------------------------------------
-        const rsvpForm = document.getElementById('rsvp-form');
-        const rsvpSuccess = document.getElementById('rsvp-success');
-        const successSummary = document.getElementById('success-summary');
-
-        rsvpForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-           
-            const name = document.getElementById('guest-name').value.trim();
-            const attending = document.querySelector('input[name="attending"]:checked').value;
-            const guests = document.getElementById('guest-count').value;
-
-            const summaries = {
-                de: attending === 'yes'
-                    ? `Danke, ${name}! Wir haben eure Zusage für ${guests} Person(en) notiert und freuen uns riesig auf euch.`
-                    : `Danke für deine Nachricht, ${name}. Sehr schade, dass es nicht klappt – wir denken an euch!`,
-                en: attending === 'yes'
-                    ? `Thank you, ${name}! We have noted your RSVP for ${guests} guest(s) and can't wait to celebrate with you.`
-                    : `Thank you for letting us know, ${name}. We will miss you dearly!`,
-                fi: attending === 'yes'
-                    ? `Kiitos, ${name}! Olemme kirjanneet ilmoittautumisen (${guests} hlö) ja odotamme innolla tapaamistamme.`
-                    : `Kiitos viestistäsi, ${name}. Harmi ettette pääse paikalle – olette ajatuksissamme!`
-            };
-
-successSummary.innerText = summaries[currentLang] || summaries.de;
-            rsvpForm.classList.add('hidden');
-            rsvpSuccess.classList.remove('hidden');
-        });
-
-        function resetRsvpForm() {
-            rsvpForm.reset();
-            rsvpSuccess.classList.add('hidden');
-            rsvpForm.classList.remove('hidden');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerText = translations[lang][key];
         }
-
-        // -------------------------------------------------------------------
-        // 5. ÜBERSETZUNGEN (DEUTSCH / ENGLISCH / FINNISCH)
-        // -------------------------------------------------------------------
-        let currentLang = 'de';
-
-        const translations = {
-            de: {
-                nav_welcome: "Willkommen",
-                nav_schedule: "Ablauf",
-                nav_travel: "Anreise & Wohnen",
-                nav_faq: "Dresscode & FAQ",
-                nav_rsvp: "Rückmeldung",
-                hero_subtitle: "Wir heiraten",
-                hero_date: "Samstag, 03. Juli 2027",
-                hero_location: "Eino Leino -talo, Sutelantie 28, 87850 Paltaniemi (Kajaani), Finnland",
-                countdown_label: "Bis zum großen Tag",
-                cd_days: "Tage",
-                cd_hours: "Std",
-                cd_minutes: "Min",
-                cd_seconds: "Sek",
-                welcome_tag: "Schön, dass ihr da seid",
-                welcome_title: "Ein Wochenende zwischen Wald und See",
-                welcome_p1: "Liebe Familie, liebe Freunde, wir freuen uns riesig darauf, unsere Hochzeit gemeinsam mit euch zu feiern! Da viele von euch eine weite Reise auf sich nehmen, haben wir hier alle wichtigen Informationen rund um unser Hochzeitswochenende zusammengestellt.",
-                welcome_p2: "Freut euch auf entspannte Sommertage in der Natur, gutes Essen, lange Abende unter der Mitternachtssonne und hoffentlich den ein oder anderen Sprung in den See.",
-                schedule_tag: "Zeitplan",
-                schedule_title: "Ablauf des Wochenendes",
-                schedule_subtitle: "Alle Uhrzeiten dienen als Orientierung – im Sommer in Finnland lassen wir uns treiben.",
-                day1_heading: "Freitag, 02. Juli 2027 – Ankommen",
-                day1_item1_title: "Entspanntes Zusammenkommen am Steg",
-                day1_item1_desc: "Für alle, die bereits am Freitag anreisen: Wir starten das Wochenende ganz ungezwungen mit Snacks, Getränken und Sauna am See.",
-                day2_heading: "Samstag, 03. Juli 2027 – Unser Hochzeitstag",
-                day2_item1_title: "Ankunft & Begrüßungsdrink",
-                day2_item1_desc: "Ankommen an der Location (Eino-Leino-Talo) bei einem erfrischenden Aperitif im Garten.",
-                day2_item2_title: "Freie Trauung unter freiem Himmel",
-                day2_item2_desc: "Auf der Wiese direkt am Wasser geben wir uns das Ja-Wort.",
-                day2_item3_title: "Kaffee, Kuchen & Gratulation",
-                day2_item3_desc: "Zeit für Umarmungen, sommerliche Beeren-Torte, Musik und gemeinsame Fotos.",
-                day2_item4_title: "Abendessen im Festsaal",
-                day2_item4_desc: "Ein saisonales nordisches Menü mit regionalen Zutaten, begleitet von guten Gesprächen und Beiträgen.",
-                day2_item5_title: "Tanz, Lagerfeuer & weiße Nacht",
-                day2_item5_desc: "Wir feiern gemeinsam in die helle finnische Sommernacht hinein.",
-                day3_heading: "Sonntag, 04. Juli 2027 – Ausklang",
-                day3_item1_title: "Gemeinsames Frühstück",
-                day3_item1_desc: "Bevor es für euch wieder auf die Heimreise geht, stärken wir uns noch einmal gemeinsam bei Kaffee und Zimtschnecken.",
-                travel_tag: "Gut ankommen",
-                travel_title: "Anreise & Unterkünfte",
-                travel_subtitle: "Unsere Location liegt idyllisch mitten in der Natur – hier findet ihr die besten Wege dorthin sowie Übernachtungsmöglichkeiten in der Nähe.",
-                travel_card1_title: "Flug & Bahn",
-                travel_card1_desc: "Der nächstgelegene internationale Flughafen ist Helsinki-Vantaa (HEL). Von dort fahren regelmäßig komfortable Züge (VR) in ca. 6 Stunden Richtung Kainuu-Region.",
-                travel_card1_note: "Tipp: Zugtickets frühzeitig über vr.fi buchen.",
-                travel_card2_title: "Mietwagen & Shuttle",
-                travel_card2_desc: "Am Hochzeitstag organisieren wir einen Sammel-Shuttle von den empfohlenen Hotels zur Location und nachts wieder zurück. Parkplätze vor Ort sind ausreichend vorhanden.",
-                travel_card2_note: "Shuttle-Bedarf bitte im RSVP angeben.",
-                travel_card3_title: "Hotels & Mökkis",
-                travel_card3_desc: "Im nahegelegenen Kajaani gibt es viele Hotels ca. 15 Autominuten von unserer Location entfernt. Alternativ gibt es wunderschöne Ferienhäuser (Mökkis) direkt am See.",
-                travel_card3_note: "Buchungscode: „Saskia & Oliver 2027“",
-                location_label: "Adresse der Location",
-                location_map_btn: "Auf Karte ansehen",
-                faq_tag: "Gut zu wissen",
-                faq_title: "Dresscode & Häufige Fragen",
-                dresscode_title: "Dresscode: Summer Garden Chic",
-                dresscode_desc: "Festlich-sommerlich, luftig und gerne in hellen, natürlichen Farben. Da wir auf der Wiese feiern, empfehlen wir statt Pfennigabsätzen lieber Blockabsätze, Wedges oder schicke flache Schuhe – und eine leichte Jacke für den Abend.",
-                faq1_q: "Wie ist das Wetter im Juli in Finnland?",
-                faq1_a: "Der Juli ist der wärmste Sommermonat in Finnland mit angenehmen Temperaturen zwischen 20 °C und 26 °C und bis zu 19 Stunden Tageslicht. Abends am Wasser kann es dennoch etwas abkühlen – packt also gerne einen Pullover oder Schal ein (und Badesachen für die Sauna!).",
-                faq2_q: "Was wünschen wir uns zur Hochzeit?",
-                faq2_a: "Dass ihr den weiten Weg nach Finnland auf euch nehmt, um diesen Tag mit uns zu verbringen, ist für uns das allergrößte Geschenk! Wer uns darüber hinaus eine Freude machen möchte, unterstützt damit unsere geplante Hochzeitsreise.",
-                faq3_q: "Sind Kinder herzlich willkommen?",
-                faq3_a: "Ja, sehr gerne! Gebt bei eurer Rückmeldung im RSVP-Formular einfach kurz an, mit wie vielen Kindern ihr anreist, damit wir entsprechend planen können. Bitte beachtet, dass die Location direkt am offenen Wasser liegt.",
-                faq4_q: "An wen wenden wir uns bei Fragen oder Beiträgen?",
-faq4_a: "Unsere Trauzeugen Anna & Lukas koordinieren alle Überraschungen, Reden und organisatorischen Fragen rund um den Tag. Ihr erreicht sie per E-Mail unter trauzeugen@beispiel-hochzeit.de oder telefonisch unter +49 170 0000000.",
-                rsvp_tag: "Rückmeldung",
-                rsvp_title: "Feiert ihr mit uns?",
-                rsvp_subtitle: "Bitte gebt uns bis zum 31. März 2027 Bescheid, ob wir mit euch rechnen dürfen.",
-                form_name_label: "Vor- und Nachname(n) *",
-                form_attending_label: "Seid ihr dabei? *",
-                form_yes: "Ja, wir kommen sehr gerne!",
-                form_no: "Leider können wir nicht dabei sein",
-                form_guests_label: "Anzahl Personen",
-                form_friday_label: "Freitag (Get-Together)?",
-                form_friday_yes: "Ja, wir sind ab Freitag da",
-                form_friday_no: "Nein, erst am Samstag",
-                form_dietary_label: "Essenswünsche / Allergien / Unverträglichkeiten",
-                form_msg_label: "Nachricht an uns oder Songwunsch für die Tanzfläche",
-                form_submit: "Rückmeldung absenden",
-                success_title: "Vielen Dank für eure Rückmeldung!",
-                success_reset: "Weitere Rückmeldung eingeben",
-                footer_date: "03. Juli 2027 • Finnland"
-            },
-            en: {
-                nav_welcome: "Welcome",
-                nav_schedule: "Schedule",
-                nav_travel: "Travel & Stay",
-                nav_faq: "Dress Code & FAQ",
-                nav_rsvp: "RSVP",
-                hero_subtitle: "We are getting married",
-                hero_date: "Saturday, July 3, 2027",
-                hero_location: "Eino Leino -talo, Sutelantie 28, 87850 Paltaniemi (Kajaani), Finnland",
-                countdown_label: "Counting down to the big day",
-                cd_days: "Days",
-                cd_hours: "Hrs",
-                cd_minutes: "Min",
-                cd_seconds: "Sec",
-                welcome_tag: "So glad you're here",
-                welcome_title: "A Weekend Between Forest and Lake",
-                welcome_p1: "Dear family and friends, we are overjoyed to celebrate our wedding with you! Since many of you are traveling from afar, we have gathered all the essential details for our wedding weekend right here.",
-                welcome_p2: "Look forward to relaxed summer days in nature, wonderful food, long evenings under the midnight sun, and hopefully a refreshing dip in the lake.",
-                schedule_tag: "Itinerary",
-                schedule_title: "Weekend Schedule",
-                schedule_subtitle: "All times are approximate – in the Finnish summer, we go with the flow.",
-                day1_heading: "Friday, July 2, 2027 – Arrival",
-                day1_item1_title: "Casual Gathering by the Pier",
-                day1_item1_desc: "For everyone arriving on Friday: We will kick off the weekend casually with snacks, drinks, and lakeside sauna.",
-                day2_heading: "Saturday, July 3, 2027 – Our Wedding Day",
-                day2_item1_title: "Arrival & Welcome Drink",
-                day2_item1_desc: "Arrive at the lakeside manor and enjoy a refreshing aperitif in the garden.",
-                day2_item2_title: "Outdoor Ceremony",
-                day2_item2_desc: "We will exchange our vows on the meadow right by the water.",
-                day2_item3_title: "Coffee, Cake & Mingling",
-                day2_item3_desc: "Time for hugs, summer berry cake, music, and photos together.",
-                day2_item4_title: "Dinner in the Barn Hall",
-                day2_item4_desc: "A seasonal Nordic menu featuring local ingredients, accompanied by good conversation and toasts.",
-                day2_item5_title: "Dancing, Bonfire & White Night",
-                day2_item5_desc: "Celebrating together into the bright Finnish summer night.",
-                day3_heading: "Sunday, July 4, 2027 – Farewell",
-                day3_item1_title: "Farewell Breakfast",
-                day3_item1_desc: "Before you head back home, let's gather one last time for coffee and freshly baked cinnamon buns.",
-                travel_tag: "Getting there",
-                travel_title: "Travel & Accommodation",
-                travel_subtitle: "Our venue is nestled in nature – here are the best ways to reach us and where to stay nearby.",
-                travel_card1_title: "Flights & Trains",
-                travel_card1_desc: "The nearest international airport is Helsinki-Vantaa (HEL). Comfortable VR trains run regularly to the Kainuu region in about 6 hours.",
-                travel_card1_note: "Tip: Book train tickets early via vr.fi.",
-                travel_card2_title: "Rental Car & Shuttle",
-                travel_card2_desc: "On the wedding day, we will arrange a shuttle bus from the recommended hotels to the venue and back at night. Free parking is available on site.",
-                travel_card2_note: "Please indicate shuttle needs in your RSVP.",
-                travel_card3_title: "Hotels & Cottages (Mökki)",
-                travel_card3_desc: "There are multiple Hotels or AirBNBs in Kajaani approximately 15 minutes with the car from our Location. Alternatively, cozy lakeside cottages (Mökkis) are available nearby.",
-                travel_card3_note: "Booking code: 'Saskia & Oliver 2027'",
-                location_label: "Venue Address",
-                location_map_btn: "View on Map",
-                faq_tag: "Good to know",
-                faq_title: "Dress Code & FAQ",
-                dresscode_title: "Dress Code: Summer Garden Chic",
-                dresscode_desc: "Festive summer attire in light, natural tones. Since we will be celebrating on the lawn, we recommend block heels, wedges, or dressy flats instead of stilettos – plus a light jacket for the evening.",
-                faq1_q: "What is the weather like in Finland in July?",
-                faq1_a: "July is Finland's warmest month with pleasant temperatures between 20 °C and 26 °C and up to 19 hours of daylight. It can cool down by the water in the evening, so bring a sweater or shawl (and swimwear for the sauna!).",
-                faq2_q: "Do you have a wedding registry?",
-                faq2_a: "Having you travel to Finland to celebrate this day with us is truly the greatest gift we could ask for! If you still wish to give something, a contribution toward our honeymoon would mean the world to us.",
-                faq3_q: "Are children welcome?",
-                faq3_a: "Yes, of course! Simply let us know how many children will join you in the RSVP form so we can plan accordingly. Please keep in mind that the venue is located right by open water.",
-                faq4_q: "Who can we contact for questions or speeches?",
-faq4_a: "Our Maid of Honor and Best Man, Anna & Lukas, are coordinating all speeches, surprises, and logistics. Reach them at trauzeugen@beispiel-hochzeit.de or +49 170 0000000.",
-                rsvp_tag: "RSVP",
-                rsvp_title: "Will you join us?",
-                rsvp_subtitle: "Please let us know by March 31, 2027 if you can make it.",
-                form_name_label: "Full Name(s) *",
-                form_attending_label: "Will you attend? *",
-                form_yes: "Joyfully accepts!",
-                form_no: "Regretfully declines",
-                form_guests_label: "Number of Guests",
-                form_friday_label: "Friday Get-Together?",
-                form_friday_yes: "Yes, arriving Friday",
-                form_friday_no: "No, arriving Saturday",
-                form_dietary_label: "Dietary Requirements / Allergies",
-                form_msg_label: "Note for us or a song request for the dance floor",
-                form_submit: "Send RSVP",
-                success_title: "Thank you for your RSVP!",
-                success_reset: "Submit another response",
-                footer_date: "July 3, 2027 • Finland"
-            },
-            fi: {
-                nav_welcome: "Tervetuloa",
-                nav_schedule: "Ohjelma",
-                nav_travel: "Matkustaminen & Majoitus",
-                nav_faq: "Pukukoodi & UKK",
-                nav_rsvp: "Ilmoittautuminen",
-                hero_subtitle: "Menemme naimisiin",
-                hero_date: "Lauantaina 3. heinäkuuta 2027",
-                hero_location: "Eino Leino -talo, Sutelantie 28, 87850 Paltaniemi (Kajaani), Suomi",
-                countdown_label: "Aikaa suureen päivään",
-                cd_days: "Päivää",
-                cd_hours: "Tuntia",
-                cd_minutes: "Min",
-                cd_seconds: "Sek",
-                welcome_tag: "Ihanaa, että olet täällä",
-                welcome_title: "Viikonloppu metsän ja järven keskellä",
-                welcome_p1: "Rakas perhe ja ystävät, olemme todella onnellisia saadessamme juhlia häitämme yhdessä teidän kanssanne! Olemme koonneet tälle sivulle kaiken tarvittavan tiedon hääviikonloppuamme varten.",
-                welcome_p2: "Luvassa on rentoja kesäpäiviä luonnon helmassa, hyvää ruokaa, pitkiä iltoja kesäyössä ja toivottavasti myös virkistäviä pulahduksia järveen.",
-                schedule_tag: "Aikataulu",
-                schedule_title: "Viikonlopun ohjelma",
-                schedule_subtitle: "Kellonajat ovat suuntaa-antavia – Suomen kesässä nautitaan hetkestä kiireettä.",
-                day1_heading: "Perjantai 2.7.2027 – Saapuminen",
-                day1_item1_title: "Rento illanvietto laiturilla",
-                day1_item1_desc: "Jo perjantaina saapuville: Aloitamme viikonlopun rennosti pienen purtavan, juomien ja rantasaunan merkeissä.",
-                day2_heading: "Lauantai 3.7.2027 – Hääpäivämme",
-                day2_item1_title: "Saapuminen & alkumalja",
-                day2_item1_desc: "Saapuminen juhlapaikalle (Järvikartano) ja virkistävä alkumalja puutarhassa.",
-                day2_item2_title: "Vihkiminen ulkona",
-                day2_item2_desc: "Sanomme tahdon nurmikolla aivan veden äärellä.",
-                day2_item3_title: "Kakkukahvit & onnittelut",
-                day2_item3_desc: "Aikaa halauksille, kesäiselle marjakakulle, musiikille ja yhteiskuville.",
-                day2_item4_title: "Illallinen juhlasalissa",
-                day2_item4_desc: "Sesongin pohjoismainen menu lähiraaka-aineista, hyvää seuraa ja puheita.",
-                day2_item5_title: "Tanssia, nuotio & valoisa kesäyö",
-                day2_item5_desc: "Juhlimme yhdessä pitkälle valoisaan suomalaiseen kesäyöhön.",
-                day3_heading: "Sunnuntai 4.7.2027 – Päätös",
-                day3_item1_title: "Yhteinen aamiainen",
-                day3_item1_desc: "Ennen kotimatkaa kokoonnumme vielä kerran yhteen kahvin ja tuoreiden korvapuustien äärelle.",
-                travel_tag: "Perille",
-                travel_title: "Matkustaminen & Majoitus",
-                travel_subtitle: "Juhlapaikkamme sijaitsee kauniin luonnon keskellä – tässä parhaat reitit perille sekä majoitusvinkit.",
-                travel_card1_title: "Lennot & Junat",
-                travel_card1_desc: "Lähin kansainvälinen lentokenttä on Helsinki-Vantaa (HEL). Sieltä kulkee säännöllisesti VR:n junia Saimaan alueelle noin 2,5 tunnissa.",
-                travel_card1_note: "Vinkki: Varaa junaliput ajoissa osoitteesta vr.fi.",
-                travel_card2_title: "Vuokra-auto & Kuljetus",
-                travel_card2_desc: "Hääpäivänä järjestämme yhteiskuljetuksen suositelluilta hotelleilta juhlapaikalle ja yöllä takaisin. Paikan päällä on myös runsaasti pysäköintitilaa.",
-                travel_card2_note: "Ilmoita kuljetustarpeesta RSVP-lomakkeella.",
-                travel_card3_title: "Hotellit & Mökit",
-                travel_card3_desc: "Läheisestä järvihotellista (10 min matkan päässä) on varattu huonekiintiö 1.3.2027 asti. Lähialueelta löytyy myös ihania vuokramökkejä.",
-                travel_card3_note: "Varauskoodi: 'Saskia & Oliver 2027'",
-                location_label: "Juhlapaikan osoite",
-                location_map_btn: "Näytä kartalla",
-                faq_tag: "Hyvä tietää",
-                faq_title: "Pukukoodi & Usein kysyttyä",
-                dresscode_title: "Pukukoodi: Summer Garden Chic",
-                dresscode_desc: "Kesäisen juhlava ja ilmava pukeutuminen, mielellään vaaleissa luonnonsävyissä. Koska juhlimme nurmikolla, suosittelemme piikkikorkojen sijaan tolppakorkoja, kiilakorkoja tai siistejä matalia kenkiä – sekä lämmintä takkia iltaa varten.",
-                faq1_q: "Millainen sää Suomessa on heinäkuussa?",
-                faq1_a: "Heinäkuu on Suomen lämpimin kesäkuukausi: lämpötila on yleensä 20–26 °C ja valoisaa aikaa on jopa 19 tuntia. Illalla veden äärellä voi viiletä, joten ota mukaan neuletakki tai huivi (sekä uimapuku saunaa varten!).",
-                faq2_q: "Mitä toivotte häälahjaksi?",
-                faq2_a: "Se, että saavutte juhlimaan tätä päivää kanssamme, on meille kaikkein suurin lahja! Jos haluatte muistaa meitä muuten, arvostamme suuresti tukea häämatkaamme varten.",
-                faq3_q: "Ovatko lapset tervetulleita?",
-                faq3_a: "Kyllä, lämpimästi tervetuloa! Kerrothan ilmoittautumislomakkeella, kuinka monta lasta mukananne tulee. Huomioittehan, että juhlapaikka sijaitsee aivan avoimen veden äärellä.",
-                faq4_q: "Kehen voimme ottaa yhteyttä kysymyksissä tai ohjelmanumeroissa?",
-faq4_a: "Kaasomme ja bestmanimme Anna & Lukas koordinoivat kaikki puheet, yllätykset ja käytännön järjestelyt. Tavoitat heidät sähköpostitse trauzeugen@beispiel-hochzeit.de tai puhelimitse +49 170 0000000.",
-                rsvp_tag: "RSVP",
-                rsvp_title: "Juhlitko kanssamme?",
-                rsvp_subtitle: "Pyydämme ilmoittautumaan 1. helmikuuta 2027 mennessä.",
-                form_name_label: "Etu- ja sukunimi (-nimet) *",
-                form_attending_label: "Osallistutteko juhlaan? *",
-                form_yes: "Kyllä, tulemme mielellämme!",
-                form_no: "Valitettavasti emme pääse paikalle",
-                form_guests_label: "Henkilömäärä",
-                form_friday_label: "Perjantain illanvietto?",
-                form_friday_yes: "Kyllä, saavumme perjantaina",
-                form_friday_no: "Ei, saavumme vasta lauantaina",
-                form_dietary_label: "Erityisruokavaliot / Allergiat",
-                form_msg_label: "Terveiset hääparille tai biisitoive tanssilattialle",
-                form_submit: "Lähetä ilmoittautuminen",
-                success_title: "Kiitos ilmoittautumisestasi!",
-                success_reset: "Lähetä uusi ilmoittautuminen",
-                footer_date: "3. heinäkuuta 2027 • Suomi"
-            }
-        };
-
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-
-            // Alle Texte auf der Seite austauschen
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    el.innerText = translations[lang][key];
-                }
-            });
-
-            // Aktiven Sprachbutton hervorheben
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('bg-sage-dark', 'text-cream');
-                btn.classList.add('text-muted');
-            });
-            const activeBtn = document.getElementById(`btn-${lang}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-muted');
-                activeBtn.classList.add('bg-sage-dark', 'text-cream');
-            }
-        }
-    </script>
+      });
+    }
+  </script>
 </body>
 </html>
