@@ -284,16 +284,16 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
             <!-- Trauzeuge 1 -->
             <div class="bg-sand/90 border border-sage-light rounded-2xl p-6 shadow-sm">
-              <h4 class="font-serif text-2xl text-sage-deep mb-1">Justus Mueller (DE/EN)</h4>
+              <h4 class="font-serif text-2xl text-sage-deep mb-1">Justus Mueller DE/EN</h4>
               <p class="text-xs uppercase tracking-wider text-sage mb-3" data-i18n="witness_male">Trauzeuge</p>
-              <a href="tel:+447555128445" class="text-sm font-medium text-sage-dark hover:underline">+43 / +49 XXX XXXXXXX</a>
+              <a href="tel:+447555128445" class="text-sm font-medium text-sage-dark hover:underline">+447555128445</a>
             </div>
 
             <!-- Trauzeugin 2 -->
             <div class="bg-sand/90 border border-sage-light rounded-2xl p-6 shadow-sm">
-              <h4 class="font-serif text-2xl text-sage-deep mb-1">Viola Kolek (FI/EN)</h4>
+              <h4 class="font-serif text-2xl text-sage-deep mb-1">Viola Kolek FI/EN</h4>
               <p class="text-xs uppercase tracking-wider text-sage mb-3" data-i18n="witness_female">Trauzeugin</p>
-              <a href="tel:+358442606943" class="text-sm font-medium text-sage-dark hover:underline">+43 / +49 XXX XXXXXXX</a>
+              <a href="tel:+358442606943" class="text-sm font-medium text-sage-dark hover:underline">+358442606943</a>
             </div>
           </div>
         </div>
@@ -433,35 +433,7 @@
       }
     });
 
-    // 2. LIVE-COUNTDOWN (03. Juli 2027, 15:00 Uhr finnische Zeit / EEST UTC+3)
-    const WEDDING_DATE = new Date("2027-07-03T15:00:00+03:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = WEDDING_DATE - now;
-
-      if (distance < 0) {
-        document.getElementById("cd-days").innerText = "000";
-        document.getElementById("cd-hours").innerText = "00";
-        document.getElementById("cd-minutes").innerText = "00";
-        document.getElementById("cd-seconds").innerText = "00";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("cd-days").innerText = String(days).padStart(3, '0');
-      document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
-      document.getElementById("cd-minutes").innerText = String(minutes).padStart(2, '0');
-      document.getElementById("cd-seconds").innerText = String(seconds).padStart(2, '0');
-    }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-
-    // 3. MOBILE MENU TOGGLE
+     // 3. MOBILE MENU TOGGLE
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
