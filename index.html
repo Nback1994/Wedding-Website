@@ -180,7 +180,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-sage-deep/20 via-transparent to-transparent"></div>
           </div>
 
-      
+
           <!-- Einladungstext -->
           <div class="max-w-2xl mx-auto text-base sm:text-lg text-charcoal/85 leading-relaxed space-y-4">
             <p data-i18n="welcome_p1">Mit großer Freude möchten wir euch zu unserem Hochzeitstag einladen.</p>
@@ -203,21 +203,22 @@
 
           <div class="space-y-6">
             <!-- Kästchen 1: Datum der Hochzeit -->
-            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col justify-center items-center text-center">
+            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col justify-center items-start text-left">
               <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-2" data-i18n="detail_date_label">Datum der Hochzeit</span>
               <p class="font-serif text-2xl sm:text-3xl text-sage-deep" data-i18n="detail_date_val">Samstag, 03. Juli 2027</p>
             </div>
 
             <!-- Kästchen 2: Ablauf -->
-            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col justify-center items-center text-center">
+            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col justify-center items-start text-left">
               <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-2" data-i18n="detail_sched_label">Ablauf</span>
-              <p class="text-base sm:text-lg text-charcoal/90 font-medium mb-2" data-i18n="detail_sched_p1">15:00 Uhr Trauung (vorläufig) im Eino-Leino-talo</p>
-              <p class="text-sm sm:text-base text-muted max-w-xl" data-i18n="detail_sched_p2">Im Anschluss möchten wir gemeinsam mit euch anstoßen, genießen und unseren besonderen Tag feiern.</p>
+              <p class="text-base sm:text-lg text-charcoal/90 font-medium mb-3" data-i18n="detail_sched_time">Uhrzeit der Trauung: 15:00 Uhr (vorläufig)</p>
+              <p class="text-base sm:text-lg text-charcoal/90 font-medium mb-3" data-i18n="detail_sched_place">Ort der Trauung: Eino Leino-talo</p>
+              <p class="text-sm sm:text-base text-muted max-w-2xl" data-i18n="detail_sched_p2">Im Anschluss möchten wir gemeinsam mit euch anstoßen, genießen und unseren besonderen Tag feiern.</p>
             </div>
 
             <!-- Kästchen 3: Adresse der Location -->
-            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="text-center sm:text-left">
+            <div class="w-full min-h-[140px] bg-cream rounded-2xl p-6 sm:p-8 border border-sage-light shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="text-left">
                 <span class="text-xs uppercase tracking-wider text-sage font-medium block mb-1" data-i18n="location_label">Adresse der Location</span>
                 <h3 class="font-serif text-2xl text-sage-deep">Eino-Leino-Talo</h3>
                 <p class="text-sm text-muted">Sutelantie 28, 87850 Paltaniemi (Kajaani), Finnland</p>
@@ -474,10 +475,24 @@
     // 4. GÄSTELISTE FÜR AUTOCOMPLETE & INDIVIDUELLE ZU-/ABSAGE
     // Hier könnt ihr eure echte Gästeliste eintragen!
     const GUEST_LIST = [
-      { members: ["Justus Mueller"] },
-      { members: ["Viola Kolek"] },
-      { members: ["Maria Musterfrau", "Max Mustermann"] },
-      { members: ["Anna Beispiel", "Lukas Beispiel"] }
+      { members: ["Simon Eberwein", "Paula Eberwein"] },
+      { members: ["Viola Kolek", "Louis Kofai"] },
+      { members: ["Sarah van der Post", "Thomas"] },
+      { members: ["Julia Hubauer", "Thomas"] },
+      { members: ["Tiinu Halonen", "Aleksi Sakari"] },
+      { members: ["Salli", "Jarno"] },
+      { members: ["Mikko Jurvansuu", "Hanna"] },
+      { members: ["Sari Perihulta", "Jari Perihulta"] },
+      { members: ["Anne Kolek", "Vlado Kolek"] },
+      { members: ["Michael Schorr", "Michaela Schorr"] },
+      { members: ["Svenja Schorr", "Stefan Köberlein"] },
+      { members: ["Bastian Schorr"] },
+      { members: ["Justus Müller", "Lucy Wisada"] },
+      { members: ["Johannes Schaber", "Theresa Rändler"] },
+      { members: ["Victoria Sidoroff"] },
+      { members: ["Henning Koch", "Mareike Koch", "Jasper Koch"] },
+      { members: ["Alex Fink", "Anna Fink", "Elisabeth Fink", "Antonia Fink"] },
+      { members: ["Anja Dorn", "Markus Dorn"] }
     ];
 
     const nameInput = document.getElementById('rsvp-name');
@@ -656,7 +671,8 @@
         details_tag: "Auf einen Blick", details_title: "Die wichtigsten Eckdaten",
         detail_date_label: "Datum der Hochzeit", detail_date_val: "Samstag, 03. Juli 2027",
         detail_sched_label: "Ablauf",
-        detail_sched_p1: "15:00 Uhr Trauung (vorläufig) im Eino-Leino-talo",
+        detail_sched_time: "Uhrzeit der Trauung: 15:00 Uhr (vorläufig)",
+        detail_sched_place: "Ort der Trauung: Eino Leino-talo",
         detail_sched_p2: "Im Anschluss möchten wir gemeinsam mit euch anstoßen, genießen und unseren besonderen Tag feiern.",
         location_label: "Adresse der Location", location_map_btn: "Auf Google Maps öffnen",
         dress_tag: "Kleidung", dress_title: "Dresscode",
@@ -687,7 +703,8 @@
         details_tag: "At a glance", details_title: "Key Details",
         detail_date_label: "Wedding Date", detail_date_val: "Saturday, 03. July 2027",
         detail_sched_label: "Schedule",
-        detail_sched_p1: "3:00 PM Ceremony (preliminary) at Eino-Leino-talo",
+        detail_sched_time: "Ceremony time: 3:00 PM (preliminary)",
+        detail_sched_place: "Ceremony location: Eino Leino-talo",
         detail_sched_p2: "Afterwards, we would love to raise a glass, enjoy, and celebrate our special day together with you.",
         location_label: "Venue Address", location_map_btn: "Open in Google Maps",
         dress_tag: "Attire", dress_title: "Dress Code",
@@ -718,7 +735,8 @@
         details_tag: "Lyhyesti", details_title: "Tärkeimmät tiedot",
         detail_date_label: "Hääpäivä", detail_date_val: "Lauantai, 03. heinäkuuta 2027",
         detail_sched_label: "Ohjelma",
-        detail_sched_p1: "klo 15:00 Vihkiminen (alustava) Eino-Leino-talossa",
+        detail_sched_time: "Vihkimisen kellonaika: klo 15:00 (alustava)",
+        detail_sched_place: "Vihkimispaikka: Eino Leino-talo",
         detail_sched_p2: "Vihkimisen jälkeen haluamme nostaa maljan, nauttia ja juhlia tätä erityistä päivää yhdessä teidän kanssanne.",
         location_label: "Osoite", location_map_btn: "Avaa Google Mapsissa",
         dress_tag: "Pukeutuminen", dress_title: "Pukukoodi",
